@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla 인증 코드</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 24px; max-width: 480px; margin: 40px auto; background: #111; color: #f5f5f5; }
+  .box { background: #1e1e1e; border-radius: 14px; padding: 20px; border: 1px solid #333; }
+  code { display: block; word-break: break-all; background: #000; padding: 12px; border-radius: 8px; margin: 14px 0; font-size: 13px; color: #7ee787; }
+  button { width: 100%; padding: 14px; border: 0; border-radius: 10px; background: #3b82f6; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .msg { margin-top: 10px; font-size: 14px; color: #93c5fd; text-align: center; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>테슬라 인증 완료</h2>
+  <p id="desc">아래 인증 코드를 복사해서 피클 채팅에 붙여넣어 주세요.</p>
+  <code id="code">확인 중...</code>
+  <button id="btn" onclick="copyCode()">인증 코드 복사하기</button>
+  <div id="msg" class="msg"></div>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code');
+const err = p.get('error');
+if (code) {
+  document.getElementById('code').textContent = code;
+} else if (err) {
+  document.getElementById('desc').textContent = '인증 오류: ' + (p.get('error_description') || err);
+  document.getElementById('code').textContent = location.href;
+} else {
+  document.getElementById('desc').textContent = 'URL에 code가 없습니다. 주소창 전체를 복사해 주세요.';
+  document.getElementById('code').textContent = location.href;
+}
+function copyCode() {
+  const txt = document.getElementById('code').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    document.getElementById('msg').textContent = '복사됐어요! 피클 앱으로 돌아가 붙여넣어 주세요.';
+  }).catch(() => {
+    document.getElementById('msg').textContent = '위 초록색 글자를 길게 눌러 복사해 주세요.';
+  });
+}
+</script>
+</body>
+</html>
